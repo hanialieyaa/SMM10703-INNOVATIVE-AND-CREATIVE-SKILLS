@@ -4364,3 +4364,50 @@ main,
     }
 
 }
+
+/* =========================================
+   BENEFIT GRID - FIX CARD ALIGNMENT
+========================================= */
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* Semua card sama alignment */
+.benefit-card {
+    width: 100%;
+    margin: 0;
+    transform: none;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Pastikan card no. 4 tidak bergerak */
+.benefit-card:nth-child(4) {
+    grid-column: auto;
+    margin-left: 0;
+    margin-right: 0;
+    transform: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .benefit-card,
+    .benefit-card:nth-child(4) {
+        width: 100%;
+        margin: 0;
+        transform: none;
+    }
+}
